@@ -1,7 +1,7 @@
 """
 Add FEMA Flood Zones to Greenwich CT Real Estate Assessment Excel
 ----------------------------------------------------------------
-Requirements: pip install geopandas pandas openpyxl requests shapely
+Requirements: geopandas pandas openpyxl requests shapely
 
 Usage: python add_flood_zones.py
   - Place this script in the same folder as:
@@ -120,7 +120,7 @@ def main():
     # Build unique address → formatted address mapping
     print("Formatting addresses...")
     unique_raw = df['Property Street'].unique()
-    
+
     addr_map = {}  # raw -> formatted
     for raw in unique_raw:
         fmt = format_address(str(raw))
@@ -133,7 +133,7 @@ def main():
     print("Geocoding via US Census Bureau (free, no API key required)...")
     coords = batch_geocode(to_geocode)
     print(f"  Successfully geocoded {len(coords):,} of {len(to_geocode):,} addresses.")
-    
+
     # Build GeoDataFrame of geocoded points
     print("Performing spatial join with FEMA flood zones...")
     records = []
